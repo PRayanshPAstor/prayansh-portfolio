@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prayansh | Creative Developer & Designer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Space+Grotesk:wght@400;700&display=swap');
+
+        :root {
+            --neon-cyan: #00f0ff;
+            --neon-magenta: #ff003c;
+            --bg-dark: #050505;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .font-space {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Custom Scrollbar for premium feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-cyan);
+        }
+
+        /* --- LOADER ANIMATIONS --- */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+            /* Ultra smooth slide up */
+        }
+
+        .slide-up {
+            transform: translateY(-100%);
+        }
+
+        .glitch-text {
+            position: relative;
+            color: white;
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+        }
+
+        .progress-bar-container {
+            width: 300px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--neon-cyan);
+            transition: width 0.1s linear;
+        }
+
+        /* --- MAIN SITE ANIMATIONS --- */
+        .reveal-content {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .text-outline {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .text-outline:hover {
+            color: white;
+            -webkit-text-stroke: 0px;
+            text-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 10px 30px -10px rgba(0, 240, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-cyan-500 selection:text-black">
+
+    <div id="loader">
+        <div class="font-space text-sm text-gray-500 mb-4 tracking-[0.3em]">INITIALIZING CREATIVE ENGINE</div>
+        <div class="glitch-text font-space" id="counter">0%</div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+        <div class="mt-8 flex gap-2 text-xs font-mono text-cyan-400">
+            <i class="fa-solid fa-circle-notch animate-spin"></i>
+            <span id="loader-status">Loading Assets...</span>
+        </div>
+    </div>
+
+    <main id="main-content" class="min-h-screen hidden">
+
+        <nav
+            class="fixed w-full top-0 p-6 flex justify-between items-center z-50 mix-blend-difference reveal-content stagger-1">
+            <div class="text-2xl font-black tracking-tighter">PRAYANSH<span class="text-cyan-400">.</span></div>
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex items-center gap-2 text-sm font-space tracking-widest text-green-400">
+                    <span class="relative flex h-3 w-3">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                    </span>
+                    AVAILABLE FOR HIRE
+                </div>
+                <a href="#contact"
+                    class="px-6 py-2 border border-white/20 rounded-full text-sm hover:bg-white hover:text-black transition duration-300">
+                    Let's Talk
+                </a>
+            </div>
+        </nav>
+
+        <section class="h-screen flex flex-col justify-center px-6 md:px-20 relative">
+            <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px] -z-10"></div>
+            <div class="absolute bottom-1/4 left-1/4 w-96 h-96 bg-fuchsia-500/10 rounded-full blur-[120px] -z-10"></div>
+
+            <div class="max-w-5xl reveal-content stagger-2">
+                <p class="font-space text-cyan-400 tracking-[0.2em] mb-4 text-sm md:text-base">FRONTEND DEVELOPER &
+                    VISUAL DESIGNER</p>
+                <h1 class="text-6xl md:text-[8rem] font-black leading-[0.9] uppercase tracking-tighter">
+                    I build <br>
+                    <span class="text-outline cursor-default">Digital</span><br>
+                    Experiences.
+                </h1>
+                <p class="mt-8 text-gray-400 max-w-xl text-lg md:text-xl font-light">
+                    Transforming ideas into high-performance web applications and stunning visual identities that help
+                    brands stand out on Fiverr and beyond.
+                </p>
+
+                <div class="mt-12 flex gap-6 items-center">
+                    <a href="#work" class="group flex items-center gap-4 text-lg font-bold">
+                        <div
+                            class="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center group-hover:bg-cyan-400 transition">
+                            <i
+                                class="fa-solid fa-arrow-down -rotate-45 group-hover:rotate-0 transition duration-300"></i>
+                        </div>
+                        Explore Work
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="work" class="py-24 px-6 md:px-20">
+            <h2 class="font-space text-sm tracking-[0.3em] text-gray-500 mb-12 reveal-content">SELECTED PROJECTS //</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass-card rounded-2xl overflow-hidden group cursor-pointer reveal-content">
+                    <div class="h-[400px] overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1000&auto=format&fit=crop"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-70 group-hover:opacity-100">
+                        <div
+                            class="absolute top-4 right-4 bg-black/50 backdrop-blur-md px-3 py-1 rounded-full text-xs font-space border border-white/10">
+                            UI/UX • HTML/JS</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-3xl font-bold mb-2 group-hover:text-cyan-400 transition">Swiggy Clone UI</h3>
+                        <p class="text-gray-400 font-light">A pixel-perfect, highly interactive frontend clone focusing
+                            on smooth animations and modern layout.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl overflow-hidden group cursor-pointer reveal-content mt-0 md:mt-24">
+                    <div class="h-[400px] overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1558980664-769d59546b3d?q=80&w=1000&auto=format&fit=crop"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-70 group-hover:opacity-100">
+                        <div
+                            class="absolute top-4 right-4 bg-black/50 backdrop-blur-md px-3 py-1 rounded-full text-xs font-space border border-white/10">
+                            Photography • Retouching</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-3xl font-bold mb-2 group-hover:text-cyan-400 transition">Moto & Urban Shots</h3>
+                        <p class="text-gray-400 font-light">High-end color grading and composition for automotive and
+                            urban lifestyle photography.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-32 px-6 md:px-20 border-t border-white/5 relative overflow-hidden">
+            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-96 bg-cyan-900/20 blur-[150px] -z-10">
+            </div>
+
+            <div class="max-w-4xl mx-auto text-center reveal-content">
+                <h2 class="text-5xl md:text-7xl font-black mb-6 uppercase">Have an idea?</h2>
+                <p class="text-xl text-gray-400 font-light mb-10">Let's build something exceptional together.</p>
+
+                <a href="mailto:prayanshpastor06@gmail.com"
+                    class="inline-block bg-white text-black font-bold text-lg px-10 py-4 rounded-full hover:scale-105 hover:shadow-[0_0_30px_rgba(0,240,255,0.4)] transition duration-300">
+                    Hire Me <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+
+                <div
+                    class="mt-24 flex flex-col md:flex-row justify-between items-center text-sm font-space text-gray-500 border-t border-white/10 pt-8">
+                    <p>Operating locally from Jhansi, delivering globally.</p>
+                    <div class="flex gap-6 mt-4 md:mt-0 text-white text-xl">
+                        <a href="https://github.com/prayanshpastor" class="hover:text-cyan-400 transition"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/prayansh-pastor-a1bb07396" class="hover:text-cyan-400 transition"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://www.instagram.com/prayansh_pastor/" class="hover:text-cyan-400 transition"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // --- 1. LOADER LOGIC (Exactly 3.5 seconds) ---
+        const counterElement = document.getElementById('counter');
+        const progressElement = document.getElementById('progress');
+        const statusElement = document.getElementById('loader-status');
+        const loader = document.getElementById('loader');
+        const mainContent = document.getElementById('main-content');
+
+        let count = 0;
+        const totalDuration = 3000; // 3 seconds counting
+        const intervalTime = totalDuration / 100;
+
+        const statuses = ["Loading Assets...", "Compiling CSS...", "Fetching Projects...", "Optimizing Images...", "Ready."];
+
+        const counterInterval = setInterval(() => {
+            count++;
+            counterElement.innerText = count + '%';
+            progressElement.style.width = count + '%';
+
+            // Change status text dynamically
+            if (count === 25) statusElement.innerText = statuses[1];
+            if (count === 50) statusElement.innerText = statuses[2];
+            if (count === 75) statusElement.innerText = statuses[3];
+            if (count === 100) statusElement.innerText = statuses[4];
+
+            if (count >= 100) {
+                clearInterval(counterInterval);
+
+                // Wait 0.5s at 100%, then slide up
+                setTimeout(() => {
+                    loader.classList.add('slide-up');
+                    mainContent.classList.remove('hidden');
+
+                    // Trigger scroll animations immediately after loader goes up
+                    setTimeout(() => {
+                        loader.style.display = 'none';
+                        revealOnScroll(); // Trigger initial reveal
+                    }, 1000);
+
+                }, 500);
+            }
+        }, intervalTime);
+
+        // --- 2. SCROLL REVEAL LOGIC (Intersection Observer) ---
+        const revealElements = document.querySelectorAll('.reveal-content');
+
+        const revealOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+
+                // Add staggered delay based on class (stagger-1, stagger-2)
+                if (entry.target.classList.contains('stagger-1')) {
+                    setTimeout(() => entry.target.classList.add('revealed'), 100);
+                } else if (entry.target.classList.contains('stagger-2')) {
+                    setTimeout(() => entry.target.classList.add('revealed'), 400);
+                } else {
+                    entry.target.classList.add('revealed');
+                }
+
+                observer.unobserve(entry.target); // Reveal only once
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => revealOnScroll.observe(el));
+    </script>
+</body>
+
+</html>

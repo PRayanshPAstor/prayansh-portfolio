@@ -27,7 +27,7 @@
             font-family: 'Space Grotesk', sans-serif;
         }
 
-        /* Custom Scrollbar for premium feel */
+        /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -45,7 +45,7 @@
             background: var(--neon-cyan);
         }
 
-        /* --- LOADER ANIMATIONS --- */
+        /* Loader Animations */
         #loader {
             position: fixed;
             inset: 0;
@@ -56,7 +56,6 @@
             justify-content: center;
             align-items: center;
             transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
-            /* Ultra smooth slide up */
         }
 
         .slide-up {
@@ -87,7 +86,7 @@
             transition: width 0.1s linear;
         }
 
-        /* --- MAIN SITE ANIMATIONS --- */
+        /* Scroll Reveal Animations */
         .reveal-content {
             opacity: 0;
             transform: translateY(40px);
@@ -128,6 +127,7 @@
 
 <body class="antialiased selection:bg-cyan-500 selection:text-black">
 
+    <!-- 1. CINEMATIC LOADER -->
     <div id="loader">
         <div class="font-space text-sm text-gray-500 mb-4 tracking-[0.3em]">INITIALIZING CREATIVE ENGINE</div>
         <div class="glitch-text font-space" id="counter">0%</div>
@@ -140,8 +140,10 @@
         </div>
     </div>
 
+    <!-- 2. MAIN CONTENT -->
     <main id="main-content" class="min-h-screen hidden">
 
+        <!-- Navbar -->
         <nav
             class="fixed w-full top-0 p-6 flex justify-between items-center z-50 mix-blend-difference reveal-content stagger-1">
             <div class="text-2xl font-black tracking-tighter">PRAYANSH<span class="text-cyan-400">.</span></div>
@@ -154,13 +156,14 @@
                     </span>
                     AVAILABLE FOR HIRE
                 </div>
-                <a href="#contact"
+                <button onclick="toggleContactForm()"
                     class="px-6 py-2 border border-white/20 rounded-full text-sm hover:bg-white hover:text-black transition duration-300">
                     Let's Talk
-                </a>
+                </button>
             </div>
         </nav>
 
+        <!-- Hero Section -->
         <section class="h-screen flex flex-col justify-center px-6 md:px-20 relative">
             <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px] -z-10"></div>
             <div class="absolute bottom-1/4 left-1/4 w-96 h-96 bg-fuchsia-500/10 rounded-full blur-[120px] -z-10"></div>
@@ -175,10 +178,10 @@
                 </h1>
                 <p class="mt-8 text-gray-400 max-w-xl text-lg md:text-xl font-light">
                     Transforming ideas into high-performance web applications and stunning visual identities that help
-                    brands stand out on Fiverr and beyond.
+                    brands dominate the digital landscape.
                 </p>
 
-                <div class="mt-12 flex gap-6 items-center">
+                <div class="mt-12 flex flex-wrap gap-6 items-center">
                     <a href="#work" class="group flex items-center gap-4 text-lg font-bold">
                         <div
                             class="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center group-hover:bg-cyan-400 transition">
@@ -187,16 +190,29 @@
                         </div>
                         Explore Work
                     </a>
+
+                    <!-- Resume Button -->
+                    <a href="./prayansh_resume.pdf" target="_blank"
+                        class="group flex items-center gap-4 text-lg font-bold text-gray-400 hover:text-cyan-400 transition ml-0 md:ml-4">
+                        <div
+                            class="w-12 h-12 rounded-full border border-gray-600 flex items-center justify-center group-hover:border-cyan-400 transition">
+                            <i class="fa-solid fa-file-pdf"></i>
+                        </div>
+                        View Resume
+                    </a>
                 </div>
             </div>
         </section>
 
+        <!-- Selected Work Section -->
         <section id="work" class="py-24 px-6 md:px-20">
             <h2 class="font-space text-sm tracking-[0.3em] text-gray-500 mb-12 reveal-content">SELECTED PROJECTS //</h2>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
                 <div class="glass-card rounded-2xl overflow-hidden group cursor-pointer reveal-content">
                     <div class="h-[400px] overflow-hidden relative">
+                        <!-- Update image source below -->
                         <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1000&auto=format&fit=crop"
                             class="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-70 group-hover:opacity-100">
                         <div
@@ -210,23 +226,31 @@
                     </div>
                 </div>
 
-                <div class="glass-card rounded-2xl overflow-hidden group cursor-pointer reveal-content mt-0 md:mt-24">
+                <!-- Project 2: Second Portfolio Website -->
+                <a href="https://prayanshpastor.github.io/portfolio-website/" target="_blank"
+                    class="glass-card rounded-2xl overflow-hidden group block cursor-pointer reveal-content mt-0 md:mt-24 transition duration-300">
                     <div class="h-[400px] overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1558980664-769d59546b3d?q=80&w=1000&auto=format&fit=crop"
+                        <!-- Premium Dark Aesthetic Developer Image -->
+                        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1000&auto=format&fit=crop"
                             class="w-full h-full object-cover group-hover:scale-105 transition duration-700 opacity-70 group-hover:opacity-100">
                         <div
                             class="absolute top-4 right-4 bg-black/50 backdrop-blur-md px-3 py-1 rounded-full text-xs font-space border border-white/10">
-                            Photography • Retouching</div>
+                            Web Design • HTML/CSS</div>
                     </div>
                     <div class="p-8">
-                        <h3 class="text-3xl font-bold mb-2 group-hover:text-cyan-400 transition">Moto & Urban Shots</h3>
-                        <p class="text-gray-400 font-light">High-end color grading and composition for automotive and
-                            urban lifestyle photography.</p>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-3xl font-bold group-hover:text-cyan-400 transition">Modern Developer Portfolio</h3>
+                            <i
+                                class="fa-solid fa-arrow-up-right-from-square text-gray-500 group-hover:text-cyan-400 transition mt-2"></i>
+                        </div>
+                        <p class="text-gray-400 font-light">An alternative personal branding website focusing on clean typography,
+                            responsive layouts, and seamless user experience.</p>
                     </div>
-                </div>
+                </a>
             </div>
         </section>
 
+        <!-- Footer / Contact Section -->
         <section id="contact" class="py-32 px-6 md:px-20 border-t border-white/5 relative overflow-hidden">
             <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-96 bg-cyan-900/20 blur-[150px] -z-10">
             </div>
@@ -235,26 +259,75 @@
                 <h2 class="text-5xl md:text-7xl font-black mb-6 uppercase">Have an idea?</h2>
                 <p class="text-xl text-gray-400 font-light mb-10">Let's build something exceptional together.</p>
 
-                <a href="mailto:prayanshpastor06@gmail.com"
+                <button onclick="toggleContactForm()"
                     class="inline-block bg-white text-black font-bold text-lg px-10 py-4 rounded-full hover:scale-105 hover:shadow-[0_0_30px_rgba(0,240,255,0.4)] transition duration-300">
-                    Hire Me <i class="fa-solid fa-arrow-right ml-2"></i>
-                </a>
+                    Let's Work Together <i class="fa-solid fa-paper-plane ml-2"></i>
+                </button>
 
                 <div
                     class="mt-24 flex flex-col md:flex-row justify-between items-center text-sm font-space text-gray-500 border-t border-white/10 pt-8">
-                    <p>Operating locally from Jhansi, delivering globally.</p>
-                    <div class="flex gap-6 mt-4 md:mt-0 text-white text-xl">
-                        <a href="https://github.com/prayanshpastor" class="hover:text-cyan-400 transition"><i class="fa-brands fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/prayansh-pastor-a1bb07396" class="hover:text-cyan-400 transition"><i class="fa-brands fa-linkedin"></i></a>
-                        <a href="https://www.instagram.com/prayansh_pastor/" class="hover:text-cyan-400 transition"><i class="fa-brands fa-instagram"></i></a>
+                    <!-- Badass Footer Quote & Direct Email -->
+                    <div class="flex flex-col gap-2 text-left">
+                        <p class="tracking-wide text-gray-400">Engineering by day. Architecting the web by night.</p>
+                        <a href="mailto:prayansh@gmail.com"
+                            class="text-white hover:text-cyan-400 font-bold text-lg transition tracking-wider inline-flex items-center">
+                            prayansh@gmail.com <i class="fa-solid fa-arrow-right-long text-sm ml-2 opacity-50"></i>
+                        </a>
+                    </div>
+                    <!-- Social Links -->
+                    <div class="flex gap-6 mt-6 md:mt-0 text-white text-xl">
+                        <a href="https://github.com/yourusername" target="_blank"
+                            class="hover:text-cyan-400 transition"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://linkedin.com/in/yourusername" target="_blank"
+                            class="hover:text-cyan-400 transition"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://instagram.com/yourusername" target="_blank"
+                            class="hover:text-cyan-400 transition"><i class="fa-brands fa-instagram"></i></a>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
+    <!-- 3. CONTACT FORM MODAL (Web3Forms Integrated) -->
+    <div id="contact-modal"
+        class="fixed inset-0 z-[100] hidden flex items-center justify-center backdrop-blur-sm bg-black/60 opacity-0 transition-opacity duration-300">
+        <div class="glass-card w-full max-w-md p-8 rounded-2xl relative transform scale-95 transition-transform duration-300 mx-4"
+            id="contact-card">
+            <!-- Close Button -->
+            <button onclick="toggleContactForm()"
+                class="absolute top-4 right-4 text-gray-400 hover:text-white transition">
+                <i class="fa-solid fa-xmark text-2xl"></i>
+            </button>
+
+            <h3
+                class="text-3xl font-bold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
+                Say Hello!</h3>
+            <p class="text-gray-400 mb-6 text-sm font-light">Drop your details below and I'll get back to you ASAP.</p>
+
+            <!-- Web3Forms Form -->
+            <form action="https://api.web3forms.com/submit" method="POST" class="flex flex-col gap-4 font-space">
+
+                <!-- PASTE YOUR WEB3FORMS ACCESS KEY HERE -->
+                <input type="hidden" name="access_key" value="43aedcf7-ef54-4f6f-93a3-74f76dbe103b">
+
+                <input type="text" name="name" placeholder="Your Name" required
+                    class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-cyan-400 transition placeholder-gray-500">
+                <input type="email" name="email" placeholder="Your Email" required
+                    class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-cyan-400 transition placeholder-gray-500">
+                <textarea name="message" placeholder="Tell me about your project..." rows="4" required
+                    class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-cyan-400 transition resize-none placeholder-gray-500"></textarea>
+
+                <button type="submit"
+                    class="w-full bg-cyan-500 hover:bg-cyan-400 text-black font-bold py-3 rounded-lg mt-2 transition hover:shadow-[0_0_20px_rgba(0,240,255,0.5)]">
+                    Send Message <i class="fa-solid fa-paper-plane ml-2"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. JAVASCRIPT LOGIC -->
     <script>
-        // --- 1. LOADER LOGIC (Exactly 3.5 seconds) ---
+        // --- LOADER LOGIC ---
         const counterElement = document.getElementById('counter');
         const progressElement = document.getElementById('progress');
         const statusElement = document.getElementById('loader-status');
@@ -262,9 +335,8 @@
         const mainContent = document.getElementById('main-content');
 
         let count = 0;
-        const totalDuration = 3000; // 3 seconds counting
+        const totalDuration = 3000;
         const intervalTime = totalDuration / 100;
-
         const statuses = ["Loading Assets...", "Compiling CSS...", "Fetching Projects...", "Optimizing Images...", "Ready."];
 
         const counterInterval = setInterval(() => {
@@ -272,7 +344,6 @@
             counterElement.innerText = count + '%';
             progressElement.style.width = count + '%';
 
-            // Change status text dynamically
             if (count === 25) statusElement.innerText = statuses[1];
             if (count === 50) statusElement.innerText = statuses[2];
             if (count === 75) statusElement.innerText = statuses[3];
@@ -280,35 +351,25 @@
 
             if (count >= 100) {
                 clearInterval(counterInterval);
-
-                // Wait 0.5s at 100%, then slide up
                 setTimeout(() => {
                     loader.classList.add('slide-up');
                     mainContent.classList.remove('hidden');
-
-                    // Trigger scroll animations immediately after loader goes up
                     setTimeout(() => {
                         loader.style.display = 'none';
-                        revealOnScroll(); // Trigger initial reveal
+                        revealOnScroll();
                     }, 1000);
-
                 }, 500);
             }
         }, intervalTime);
 
-        // --- 2. SCROLL REVEAL LOGIC (Intersection Observer) ---
+        // --- SCROLL REVEAL LOGIC ---
         const revealElements = document.querySelectorAll('.reveal-content');
-
-        const revealOptions = {
-            threshold: 0.1,
-            rootMargin: "0px 0px -50px 0px"
-        };
+        const revealOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
 
         const revealOnScroll = new IntersectionObserver(function (entries, observer) {
             entries.forEach(entry => {
                 if (!entry.isIntersecting) return;
 
-                // Add staggered delay based on class (stagger-1, stagger-2)
                 if (entry.target.classList.contains('stagger-1')) {
                     setTimeout(() => entry.target.classList.add('revealed'), 100);
                 } else if (entry.target.classList.contains('stagger-2')) {
@@ -316,12 +377,35 @@
                 } else {
                     entry.target.classList.add('revealed');
                 }
-
-                observer.unobserve(entry.target); // Reveal only once
+                observer.unobserve(entry.target);
             });
         }, revealOptions);
 
         revealElements.forEach(el => revealOnScroll.observe(el));
+
+        // --- CONTACT FORM MODAL TOGGLE ---
+        function toggleContactForm() {
+            const modal = document.getElementById('contact-modal');
+            const card = document.getElementById('contact-card');
+
+            if (modal.classList.contains('hidden')) {
+                // Open Modal
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    card.classList.remove('scale-95');
+                    card.classList.add('scale-100');
+                }, 10);
+            } else {
+                // Close Modal
+                modal.classList.add('opacity-0');
+                card.classList.remove('scale-100');
+                card.classList.add('scale-95');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            }
+        }
     </script>
 </body>
 
